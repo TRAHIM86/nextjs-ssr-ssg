@@ -1,3 +1,5 @@
+import { Nav } from "./Nav";
+
 export const Header = () => {
-  return <div>Header</div>;
+  return <Nav />;
 };

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 // импорт наших INTL хуков.
 // useRouter - для перехода КЛИЕНСТКИЙ (router.replace)
 // usePathname - возрат тек пути БЕЗ языка (локали)
-import { useRouter, usePathname, Link } from "../../in18n/navigation";
+import { useRouter, usePathname, Link } from "../../i18n/navigation";
 
 // возможные языки для перевода кнопки
 const LANGS = { en: "EN", ru: "RU" };
