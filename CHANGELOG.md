@@ -1,0 +1,9 @@
+# HISTORY OF CHANGING
+
+All global changes and dev stages fix there
+
+# 15-12-2026
+
+- Init baze project (Next.js + TS + TW + React)
+- Set up local repo git + github
+- Created branch "SSR"
