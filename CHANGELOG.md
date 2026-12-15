@@ -7,3 +7,7 @@ All global changes and dev stages fix there
 - Init baze project (Next.js + TS + TW + React)
 - Set up local repo git + github
 - Created branch "SSR"
+
+# 16-12-2026
+
+- Added intl + messages en/ru
