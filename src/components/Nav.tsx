@@ -1,5 +1,6 @@
 "use client";
 
+import { Btn } from "@/ui/Btn";
 import { useLocale, useTranslations } from "next-intl";
 
 // импорт наших INTL хуков.
@@ -23,10 +24,19 @@ export const Nav = () => {
   // текущий путь БЕЗ локали
   const patname = usePathname();
 
+  // функция переключения локали (клик на язык)
+  function changeLocale() {
+    router.replace(patname, { locale: locale === "en" ? "ru" : "en" });
+  }
+
   return (
     <nav>
       <Link href="/">{t("home")}</Link>
       <Link href="/about">{t("about")}</Link>
+      <Btn
+        btnText={locale === "en" ? LANGS.ru : LANGS.en}
+        onClickFunc={changeLocale}
+      ></Btn>
     </nav>
   );
 };

@@ -11,3 +11,6 @@ All global changes and dev stages fix there
 # 16-12-2026
 
 - Added intl + messages en/ru
+- Added min locale layout + locale page
+- Added min header + nav + footer
+- Added min about page

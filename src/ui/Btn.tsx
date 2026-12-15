@@ -1,6 +1,6 @@
 import type { BtnProps } from "../types";
 
-export const Btn = ({ onClickFunc, disabled, btnText, type }: BtnProps) => {
+export const Btn = ({ btnText, onClickFunc, disabled, type }: BtnProps) => {
   return (
     <button
       disabled={disabled}
