@@ -20,3 +20,4 @@ All global changes and dev stages fix there
 # 17-12-2026
 
 - Added Image (Next.js)
+- Added HeroList comp (server comp accepts a list ann render)

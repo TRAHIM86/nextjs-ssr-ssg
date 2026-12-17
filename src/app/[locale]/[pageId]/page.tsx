@@ -1,6 +1,7 @@
 // согласно задания 9 "Первоначальная загрузка
 
 import { HeroList } from "@/components/HeroList";
+import { Pagination } from "@/components/Pagination";
 import { Requests } from "@/requests";
 
 // страницы результатов поиска выполняется СЕРВЕРОМ"
@@ -13,7 +14,6 @@ export default async function pageIdPage({
 }) {
   // номер страницы из параметров
   const { pageId } = await params;
-  console.log("pageId :", pageId);
 
   // строка поиска и id героя из search (или дефолтные)
   const { search = "", heroId = null } = await searchParams;
@@ -23,6 +23,7 @@ export default async function pageIdPage({
   const searhData = await Requests.getAllSearchHeroes(search, numPage);
 
   // количество страниц для рендер пагинации
+  const countPages = searhData ? Math.ceil(searhData.countAll / 10) : 0;
 
   if (!searhData) return;
   <div>{`NOT HEROES DATA`}</div>;
@@ -31,6 +32,7 @@ export default async function pageIdPage({
     <section>
       <div>
         <HeroList heroes={searhData} />
+        <Pagination count={countPages} />
       </div>
     </section>
   );
