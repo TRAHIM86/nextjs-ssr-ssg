@@ -16,4 +16,7 @@ All global changes and dev stages fix there
 - Added min about page
 - Adeed not-found.tsx for incorrect URL
 - Added proxy.ts (basic standart file) for redirect with locale before URL
-- Added "[...rest]" for using not-found.tsx
+
+# 17-12-2026
+
+- Added Image (Next.js)

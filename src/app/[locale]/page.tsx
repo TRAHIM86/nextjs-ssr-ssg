@@ -6,7 +6,7 @@ import { setRequestLocale } from "next-intl/server";
 import { routingIntl } from "../../../i18n/routing";
 import { notFound } from "next/navigation";
 
-export default async function PageLocale({
+export default async function LocalePage({
   params,
   searchParams,
 }: {
