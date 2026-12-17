@@ -2,7 +2,6 @@
 
 import { HeroList } from "@/components/HeroList";
 import { Pagination } from "@/components/Pagination";
-import { Search } from "@/components/Search";
 import { Requests } from "@/requests";
 import { notFound } from "next/navigation";
 
@@ -37,7 +36,6 @@ export default async function pageIdPage({
   return (
     <section>
       <div>
-        <Search />
         <HeroList heroes={searhData} />
         <Pagination count={countPages} />
       </div>

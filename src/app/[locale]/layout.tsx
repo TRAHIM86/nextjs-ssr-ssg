@@ -13,6 +13,7 @@ import { notFound } from "next/navigation";
 import { routingIntl } from "../../../i18n/routing";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Search } from "@/components/Search";
 
 // получить список языков. generateStateParams - зарезервированне
 // название - запускается автоматом. может лежать ТОЛЬКО в
@@ -38,6 +39,7 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <Header />
+      <Search />
       {children}
       <Footer />
     </NextIntlClientProvider>
