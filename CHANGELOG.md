@@ -21,3 +21,4 @@ All global changes and dev stages fix there
 
 - Added Image (Next.js)
 - Added HeroList comp (server comp accepts a list ann render)
+- Added pagination

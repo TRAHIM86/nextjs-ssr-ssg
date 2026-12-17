@@ -5,7 +5,7 @@ export interface ChildProps {
 // кнопка
 export interface BtnProps extends ChildProps {
   btnText?: string;
-  onClickFunc?: () => void;
+  onClickFunc?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
 }

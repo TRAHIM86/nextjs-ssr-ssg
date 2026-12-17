@@ -1,3 +1,3 @@
 export default function LoadingPageId() {
-  return <>Loading HEROLIST...</>;
+  return <>Loading PAGE ID...</>;
 }
