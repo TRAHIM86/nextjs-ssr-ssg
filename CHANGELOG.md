@@ -14,3 +14,6 @@ All global changes and dev stages fix there
 - Added min locale layout + locale page
 - Added min header + nav + footer
 - Added min about page
+- Adeed not-found.tsx for incorrect URL
+- Added proxy.ts (basic standart file) for redirect with locale before URL
+- Added "[...rest]" for using not-found.tsx
