@@ -31,7 +31,7 @@ export const Nav = () => {
 
   return (
     <nav>
-      <Link href="/">{t("home")}</Link>
+      <Link href="/1">{t("home")}</Link>
       <Link href="/about">{t("about")}</Link>
       <Btn
         btnText={locale === "en" ? LANGS.ru : LANGS.en}
