@@ -16,8 +16,6 @@ export const Requests = {
         `${SWAPI_HERO_URL}?search=${value}&page=${numPage}`,
       );
 
-      console.log("Data :", allHeroes);
-
       return {
         countAll: allHeroes.data.count,
         heroArr: allHeroes.data.results,
