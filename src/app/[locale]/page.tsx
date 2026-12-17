@@ -24,9 +24,5 @@ export default async function LocalePage({
     notFound();
   }
 
-  return (
-    <>
-      <main>LOCALE PAGE</main>
-    </>
-  );
+  return <main>LOCALE PAGE</main>;
 }

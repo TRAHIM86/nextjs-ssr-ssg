@@ -3,6 +3,7 @@
 import { HeroList } from "@/components/HeroList";
 import { Pagination } from "@/components/Pagination";
 import { Requests } from "@/requests";
+import { notFound } from "next/navigation";
 
 // страницы результатов поиска выполняется СЕРВЕРОМ"
 export default async function pageIdPage({
@@ -24,6 +25,10 @@ export default async function pageIdPage({
 
   // количество страниц для рендер пагинации
   const countPages = searhData ? Math.ceil(searhData.countAll / 10) : 0;
+
+  if (isNaN(numPage) || numPage < 1 || numPage > countPages) {
+    notFound();
+  }
 
   if (!searhData) return;
   <div>{`NOT HEROES DATA`}</div>;
