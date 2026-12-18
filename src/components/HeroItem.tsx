@@ -3,7 +3,8 @@ import { heroItem } from "@/styles/style";
 //клиентски, т.к. на каждом элементе будут онклики и чекбоксы
 
 import { Hero } from "@/types";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
+import { useRouter } from "../../i18n/navigation";
 
 export const HeroItem = ({ hero }: { hero: Hero }) => {
   // для переходв
