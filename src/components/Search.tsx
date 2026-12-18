@@ -1,24 +1,22 @@
 "use client";
 import { Btn } from "@/ui/Btn";
 import { useState } from "react";
-import { useRouter } from "../../i18n/navigation";
 import searchActionServer from "@/actions/searchActionServer";
+import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 export const Search = () => {
-  const [inputValue, setInputValue] = useState("");
+  const searchParams = useSearchParams();
+  const [inputValue, setInputValue] = useState(
+    searchParams.get("search") || "",
+  );
 
   // функция для инпута
   function handleInputChange(str: string) {
     setInputValue(str);
   }
 
-  const router = useRouter();
-
-  // функция для кнопки "поиск"
-  function searchStr(e: React.MouseEvent<HTMLButtonElement>) {
-    e.preventDefault();
-    router.replace(`/1?search=${inputValue}`);
-  }
+  const t = useTranslations("Search");
 
   return (
     <section>
@@ -28,7 +26,7 @@ export const Search = () => {
           value={inputValue}
           onChange={(e) => handleInputChange(e.target.value)}
         />
-        <Btn btnText={`SEARCH`} disabled={false} type="submit" />
+        <Btn btnText={t("button")} disabled={false} type="submit" />
       </form>
     </section>
   );
