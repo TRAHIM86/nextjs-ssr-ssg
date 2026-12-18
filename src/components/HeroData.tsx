@@ -1,16 +1,18 @@
 import { heroDataBlock } from "@/styles/style";
 import { Hero } from "@/types";
+import { Btn } from "@/ui/Btn";
 import { getTranslations } from "next-intl/server";
+import { Link } from "../../i18n/navigation";
 
 // сервеный согласно таска 9.2
 export const HeroData = async ({
   heroData,
-  //currentPage,
-  //searchStr,
+  currentPage,
+  searchStr,
 }: {
   heroData: Hero | null;
-  //currentPage?: string;
-  //searchStr?: string;
+  currentPage?: string;
+  searchStr?: string;
 }) => {
   const t = await getTranslations("HeroData");
 
@@ -20,6 +22,14 @@ export const HeroData = async ({
       <div className="text-xl">Gender : {heroData?.gender}</div>
       <div className="text-xl">Birth year : {heroData?.birth_year}</div>
       <div className="text-xl">Height : {heroData?.height}</div>
+      <Link
+        href={{
+          pathname: `/${currentPage}`,
+          query: searchStr ? { search: searchStr } : undefined,
+        }}
+      >
+        <Btn btnText="CLOSE"></Btn>
+      </Link>
     </div>
   );
 };

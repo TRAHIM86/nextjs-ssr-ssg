@@ -45,7 +45,13 @@ export default async function pageIdPage({
       <section>
         <div className={heroBlock}>
           <HeroList heroes={searhData} />
-          {heroId && <HeroData heroData={heroData} />}
+          {heroId && (
+            <HeroData
+              heroData={heroData}
+              currentPage={pageId}
+              searchStr={search}
+            />
+          )}
         </div>
         <Pagination count={countPages} />
       </section>
