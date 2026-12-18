@@ -6,7 +6,13 @@ import { Hero } from "@/types";
 import { useParams } from "next/navigation";
 import { useRouter } from "../../i18n/navigation";
 
-export const HeroItem = ({ hero }: { hero: Hero }) => {
+export const HeroItem = ({
+  hero,
+  searchStr,
+}: {
+  hero: Hero;
+  searchStr: string;
+}) => {
   // для переходв
   const router = useRouter();
 
@@ -22,7 +28,7 @@ export const HeroItem = ({ hero }: { hero: Hero }) => {
     <div
       className={heroItem}
       onClick={() => {
-        router.push(`/${currentPage}?heroId=${heroId}`);
+        router.push(`/${currentPage}?heroId=${heroId}&search=${searchStr}`);
       }}
     >
       <div>{hero.name}</div>

@@ -44,7 +44,7 @@ export default async function pageIdPage({
     <MainPage>
       <section>
         <div className={heroBlock}>
-          <HeroList heroes={searhData} />
+          <HeroList heroes={searhData} searchStr={search} />
           {heroId && (
             <HeroData
               heroData={heroData}
