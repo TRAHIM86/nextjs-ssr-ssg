@@ -2,6 +2,7 @@
 import { Btn } from "@/ui/Btn";
 import { useState } from "react";
 import { useRouter } from "../../i18n/navigation";
+import searchActionServer from "@/actions/searchActionServer";
 
 export const Search = () => {
   const [inputValue, setInputValue] = useState("");
@@ -21,17 +22,13 @@ export const Search = () => {
 
   return (
     <section>
-      <form>
+      <form action={searchActionServer}>
         <input
+          name="search"
           value={inputValue}
           onChange={(e) => handleInputChange(e.target.value)}
         />
-        <Btn
-          btnText={`SEARCH`}
-          onClickFunc={(e) => searchStr(e)}
-          disabled={false}
-          type="submit"
-        />
+        <Btn btnText={`SEARCH`} disabled={false} type="submit" />
       </form>
     </section>
   );

@@ -10,7 +10,7 @@ export const Pagination = ({ count }: { count: number }) => {
 
   const params = useParams();
   const searchParams = useSearchParams();
-  const searchValue = searchParams.get("search");
+  const searchValue = searchParams.get("search") || "";
   const currentPage = Number(params.pageId) || 1;
 
   return (

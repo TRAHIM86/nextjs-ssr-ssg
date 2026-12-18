@@ -6,9 +6,6 @@ import { NextIntlClientProvider } from "next-intl";
 // setRequestLocale - для коррект работы стат генерации языка
 import { getMessages, setRequestLocale } from "next-intl/server";
 
-// обяз функция для рендера 404 при неверном языке в УРЛ
-import { notFound } from "next/navigation";
-
 // наши роутинг и локаль/
 import { routingIntl } from "../../../i18n/routing";
 import { Header } from "@/components/Header";
@@ -21,6 +18,13 @@ import { Search } from "@/components/Search";
 export function generateStaticParams() {
   return routingIntl.locales.map((locale) => ({ locale }));
 }
+
+// Строка отключает показ пустой оболочки до получения УРЛ
+// не ждет params и/или searchParams и не падает в ошибку.
+// второй вариант оборачивать в <Suspense>. Начиная с next 16.3!!!
+// Т.е. читает сначала  из адреса нужные данные, а ПОТОМ
+// загружает переводы и отдает готовый результт
+export const instant = false;
 
 export default async function LocaleLayout({
   children,
