@@ -1,8 +1,11 @@
 // согласно задания 9 "Первоначальная загрузка
 
+import { HeroData } from "@/components/HeroData";
 import { HeroList } from "@/components/HeroList";
 import { Pagination } from "@/components/Pagination";
 import { Requests } from "@/requests";
+import { heroBlock } from "@/styles/style";
+import { MainPage } from "@/wiews/MainPage";
 import { notFound } from "next/navigation";
 
 // страницы результатов поиска выполняется СЕРВЕРОМ"
@@ -23,6 +26,10 @@ export default async function pageIdPage({
 
   const searhData = await Requests.getAllSearchHeroes(search, numPage);
 
+  const heroData = heroId
+    ? await Requests.getHeroData(heroId.toString())
+    : null;
+
   // количество страниц для рендер пагинации
   const countPages = searhData ? Math.ceil(searhData.countAll / 10) : 0;
 
@@ -34,11 +41,14 @@ export default async function pageIdPage({
     return <div>{`NOT HEROES DATA`}</div>;
 
   return (
-    <section>
-      <div>
-        <HeroList heroes={searhData} />
+    <MainPage>
+      <section>
+        <div className={heroBlock}>
+          <HeroList heroes={searhData} />
+          {heroId && <HeroData heroData={heroData} />}
+        </div>
         <Pagination count={countPages} />
-      </div>
-    </section>
+      </section>
+    </MainPage>
   );
 }

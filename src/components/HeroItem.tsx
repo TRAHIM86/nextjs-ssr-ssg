@@ -21,7 +21,7 @@ export const HeroItem = ({ hero }: { hero: Hero }) => {
     <div
       className={heroItem}
       onClick={() => {
-        console.log(hero.name);
+        router.push(`/${currentPage}?heroId=${heroId}`);
       }}
     >
       <div>{hero.name}</div>
