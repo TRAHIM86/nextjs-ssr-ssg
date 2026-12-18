@@ -1,7 +1,7 @@
 "use client";
 
 import { activePage, paginationBlock, unActivePage } from "@/styles/style";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { Link } from "../../i18n/navigation";
 
 export const Pagination = ({ count }: { count: number }) => {
@@ -9,6 +9,8 @@ export const Pagination = ({ count }: { count: number }) => {
   const arrRange = Array.from({ length: count }, (_, ind) => ind + 1);
 
   const params = useParams();
+  const searchParams = useSearchParams();
+  const searchValue = searchParams.get("search");
   const currentPage = Number(params.pageId) || 1;
 
   return (
@@ -18,7 +20,7 @@ export const Pagination = ({ count }: { count: number }) => {
           <Link
             className={numPage === currentPage ? activePage : unActivePage}
             key={numPage}
-            href={`/${numPage}`}
+            href={`/${numPage}/?search=${searchValue}`}
           >
             {numPage}
           </Link>

@@ -8,10 +8,8 @@ import { notFound } from "next/navigation";
 
 export default async function LocalePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ search?: string; heroId?: string }>;
 }) {
   const { locale } = await params;
 

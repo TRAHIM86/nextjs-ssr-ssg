@@ -22,6 +22,7 @@ export default async function pageIdPage({
   const numPage = Number(pageId || "1");
 
   const searhData = await Requests.getAllSearchHeroes(search, numPage);
+  console.log("data :", searhData);
 
   // количество страниц для рендер пагинации
   const countPages = searhData ? Math.ceil(searhData.countAll / 10) : 0;
@@ -30,8 +31,8 @@ export default async function pageIdPage({
     notFound();
   }
 
-  if (!searhData) return;
-  <div>{`NOT HEROES DATA`}</div>;
+  if (!searhData || searhData.countAll < 1)
+    return <div>{`NOT HEROES DATA`}</div>;
 
   return (
     <section>

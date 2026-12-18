@@ -1,6 +1,7 @@
 "use client";
 import { Btn } from "@/ui/Btn";
 import { useState } from "react";
+import { useRouter } from "../../i18n/navigation";
 
 export const Search = () => {
   const [inputValue, setInputValue] = useState("");
@@ -10,10 +11,12 @@ export const Search = () => {
     setInputValue(str);
   }
 
+  const router = useRouter();
+
   // функция для кнопки "поиск"
   function searchStr(e: React.MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
-    console.log(inputValue);
+    router.replace(`/1?search=${inputValue}`);
   }
 
   return (

@@ -23,9 +23,9 @@ export const About = async () => {
       <Image
         src="/joda.png"
         alt="star_wars"
-        width={250}
-        height={300}
-        sizes="(max-width: 767px) 250px, (max-width: 1280px) 50vw, 640px"
+        width={125}
+        height={150}
+        sizes="(max-width: 767px) 125px, (max-width: 1280px) 25vw, 300px"
         className="w-[250px] md:w-1/2 md:max-w-[640px] h-auto"
       />
     </div>

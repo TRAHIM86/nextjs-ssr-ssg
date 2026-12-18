@@ -1,8 +1,8 @@
 export default function NotFount404() {
   return (
     <div>
-      SORRY!!!
-      <p>***** NotFount404 NEXT *****</p>
+      SORRY! No results found for your query...
+      <p></p>
     </div>
   );
 }
