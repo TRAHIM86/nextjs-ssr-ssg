@@ -27,6 +27,7 @@ export const About = async () => {
         height={150}
         sizes="(max-width: 767px) 125px, (max-width: 1280px) 25vw, 300px"
         className="w-[250px] md:w-1/2 md:max-w-[640px] h-auto"
+        loading="eager"
       />
     </div>
   );
