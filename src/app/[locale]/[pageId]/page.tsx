@@ -1,10 +1,12 @@
 // согласно задания 9 "Первоначальная загрузка
 
+import { DownloadHeroesCSV } from "@/components/DownloadHeroesCSV";
 import { HeroData } from "@/components/HeroData";
 import { HeroList } from "@/components/HeroList";
 import { Pagination } from "@/components/Pagination";
+import { SelectedHeroesProvider } from "@/components/SelectedHeroesProvider";
 import { Requests } from "@/requests";
-import { heroBlock } from "@/styles/style";
+import { heroBlock, heroSelect } from "@/styles/style";
 import { MainPage } from "@/wiews/MainPage";
 import { notFound } from "next/navigation";
 
@@ -44,7 +46,13 @@ export default async function pageIdPage({
     <MainPage>
       <section>
         <div className={heroBlock}>
-          <HeroList heroes={searhData} searchStr={search} />
+          <SelectedHeroesProvider>
+            <div className={heroSelect}>
+              <HeroList heroes={searhData} searchStr={search} />
+              <DownloadHeroesCSV></DownloadHeroesCSV>
+            </div>
+          </SelectedHeroesProvider>
+
           {heroId && (
             <HeroData
               heroData={heroData}

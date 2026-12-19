@@ -2,14 +2,11 @@
 
 All global changes and dev stages fix there
 
-# 15-12-2026
+# 16-12-2026
 
 - Init baze project (Next.js + TS + TW + React)
 - Set up local repo git + github
 - Created branch "SSR"
-
-# 16-12-2026
-
 - Added intl + messages en/ru
 - Added min locale layout + locale page
 - Added min header + nav + footer
@@ -25,4 +22,8 @@ All global changes and dev stages fix there
 
 # 18-12-2026
 
--Added HeroData comp (not all functional)
+- Added HeroData comp (not all functional)
+
+# 18-12-2026
+
+- Fixed HeroData (all function)

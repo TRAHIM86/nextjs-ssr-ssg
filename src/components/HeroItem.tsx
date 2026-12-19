@@ -5,6 +5,8 @@ import { heroItem } from "@/styles/style";
 import { Hero } from "@/types";
 import { useParams } from "next/navigation";
 import { useRouter } from "../../i18n/navigation";
+import { useContext } from "react";
+import { SelectedHeroesContext } from "./SelectedHeroesProvider";
 
 export const HeroItem = ({
   hero,
@@ -39,6 +41,10 @@ export const HeroItem = ({
     router.push(`/${currentPage}?${searchParams.toString()}`);
   }
 
+  // в данном компненте через контект вытягиваем ТОЛЬКО функцию
+  // для добавления / удаления в список id героя для скачивания
+  const { toggleHeroFunc } = useContext(SelectedHeroesContext);
+
   return (
     <div
       className={heroItem}
@@ -49,7 +55,7 @@ export const HeroItem = ({
       <div>{hero.name}</div>
       <input
         type="checkbox"
-        onChange={() => console.log("Click!")}
+        onChange={() => toggleHeroFunc(heroId)}
         onClick={(e) => e.stopPropagation()}
       />
     </div>

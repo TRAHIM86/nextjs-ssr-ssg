@@ -13,13 +13,14 @@ export const Pagination = ({ count }: { count: number }) => {
   const searchValue = searchParams.get("search");
   const currentPage = Number(params.pageId) || 1;
 
+  // объект URLSearchParams - для автоматической склейки
+  // search query в URL. Сам клеит параметры через &.
+  // + можно убирать пустые (не будет search=)
   const urlSearchParams = new URLSearchParams();
 
   if (searchValue) {
     urlSearchParams.set("search", searchValue);
   }
-
-  console.log("URL", urlSearchParams.toString());
 
   return (
     <div className={paginationBlock}>

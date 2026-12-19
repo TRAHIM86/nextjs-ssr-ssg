@@ -16,8 +16,6 @@ export const HeroData = async ({
 }) => {
   const t = await getTranslations("HeroData");
 
-  console.log("searchStr :", searchStr);
-
   return (
     <div className={heroDataBlock}>
       <div className="text-xl">Name : {heroData?.name}</div>

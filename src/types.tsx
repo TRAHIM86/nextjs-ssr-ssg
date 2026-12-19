@@ -24,3 +24,9 @@ export interface PeopleResponse {
   countAll: number;
   heroArr: Hero[];
 }
+
+// контекст выбранных героев + функции выбора / очистки
+export interface SelectedHeroesContextType {
+  selectedIds: string[];
+  toggleHeroFunc: (id: string) => void;
+}
