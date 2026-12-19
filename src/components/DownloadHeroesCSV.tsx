@@ -10,18 +10,19 @@ import { SelectedHeroesContext } from "./SelectedHeroesProvider";
 // для формиорования тут на клиенте файла Blob и ссылки на скачивание
 export const DownloadHeroesCSV = () => {
   // в данном компненте через контект вытягиваем ТОЛЬКО
-  // выбранных ids героев и отдаеем в серверную функцию
-  const { selectedIds } = useContext(SelectedHeroesContext);
-
-  console.log("IDS :", selectedIds);
+  // список выбранных ids героев и функцию очистки
+  const { selectedIds, cleanHeroesFunc } = useContext(SelectedHeroesContext);
 
   return selectedIds.length ? (
-    <button
-      onClick={() => {
-        console.log("IDS :", selectedIds);
-      }}
-    >
-      DOWNLOAD
-    </button>
+    <>
+      <button
+        onClick={() => {
+          console.log("IDS :", selectedIds);
+        }}
+      >
+        DOWNLOAD
+      </button>
+      <button onClick={cleanHeroesFunc}>CLEAN</button>
+    </>
   ) : null;
 };

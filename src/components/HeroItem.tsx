@@ -43,7 +43,8 @@ export const HeroItem = ({
 
   // в данном компненте через контект вытягиваем ТОЛЬКО функцию
   // для добавления / удаления в список id героя для скачивания
-  const { toggleHeroFunc } = useContext(SelectedHeroesContext);
+  // + сам список выбранных id героев ДЛЯ ЧЕКБОКСОВ (checked)
+  const { selectedIds, toggleHeroFunc } = useContext(SelectedHeroesContext);
 
   return (
     <div
@@ -55,6 +56,7 @@ export const HeroItem = ({
       <div>{hero.name}</div>
       <input
         type="checkbox"
+        checked={selectedIds.includes(heroId)}
         onChange={() => toggleHeroFunc(heroId)}
         onClick={(e) => e.stopPropagation()}
       />

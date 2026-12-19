@@ -29,4 +29,5 @@ export interface PeopleResponse {
 export interface SelectedHeroesContextType {
   selectedIds: string[];
   toggleHeroFunc: (id: string) => void;
+  cleanHeroesFunc: () => void;
 }

@@ -11,6 +11,7 @@ import { createContext, ReactNode, useState } from "react";
 export const SelectedHeroesContext = createContext<SelectedHeroesContextType>({
   selectedIds: [],
   toggleHeroFunc: () => {},
+  cleanHeroesFunc: () => {},
 });
 
 export const SelectedHeroesProvider = ({
@@ -30,11 +31,17 @@ export const SelectedHeroesProvider = ({
     );
   }
 
+  // функция очискти списка выбранных id героев
+  function cleanSelectedHeroes() {
+    setSelectedIdsHeroes([]);
+  }
+
   return (
     <SelectedHeroesContext.Provider
       value={{
         selectedIds: selectedIdsHeroes,
         toggleHeroFunc: toggleSelectHero,
+        cleanHeroesFunc: cleanSelectedHeroes,
       }}
     >
       {children}
