@@ -10,8 +10,16 @@ export const Pagination = ({ count }: { count: number }) => {
 
   const params = useParams();
   const searchParams = useSearchParams();
-  const searchValue = searchParams.get("search") || "";
+  const searchValue = searchParams.get("search");
   const currentPage = Number(params.pageId) || 1;
+
+  const urlSearchParams = new URLSearchParams();
+
+  if (searchValue) {
+    urlSearchParams.set("search", searchValue);
+  }
+
+  console.log("URL", urlSearchParams.toString());
 
   return (
     <div className={paginationBlock}>
@@ -20,7 +28,7 @@ export const Pagination = ({ count }: { count: number }) => {
           <Link
             className={numPage === currentPage ? activePage : unActivePage}
             key={numPage}
-            href={`/${numPage}/?search=${searchValue}`}
+            href={`/${numPage}/?${urlSearchParams.toString()}`}
           >
             {numPage}
           </Link>

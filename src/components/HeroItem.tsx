@@ -22,13 +22,28 @@ export const HeroItem = ({
   const currentPage = params.pageId || 1;
 
   // вытянуть id героя из его данных (пример 'https://swapi.dev/api/people/1/')
-  const heroId = Number(hero.url.split("/").filter(Boolean).pop() || 0);
+  const heroId = hero.url.split("/").filter(Boolean).pop() || "";
+
+  // search параметры через новый URLSearchParams
+  // создает объект с параметрами ключ-значение
+  // сам склеит параметры в одну строку
+  function handleHeroClick() {
+    const searchParams = new URLSearchParams();
+
+    searchParams.set("heroId", heroId);
+
+    if (searchStr !== "") {
+      searchParams.set("search", searchStr);
+    }
+
+    router.push(`/${currentPage}?${searchParams.toString()}`);
+  }
 
   return (
     <div
       className={heroItem}
       onClick={() => {
-        router.push(`/${currentPage}?heroId=${heroId}&search=${searchStr}`);
+        handleHeroClick();
       }}
     >
       <div>{hero.name}</div>
