@@ -15,5 +15,13 @@ export const DownloadHeroesCSV = () => {
 
   console.log("IDS :", selectedIds);
 
-  return selectedIds.length ? <button>DOWNLOAD</button> : null;
+  return selectedIds.length ? (
+    <button
+      onClick={() => {
+        console.log("IDS :", selectedIds);
+      }}
+    >
+      DOWNLOAD
+    </button>
+  ) : null;
 };

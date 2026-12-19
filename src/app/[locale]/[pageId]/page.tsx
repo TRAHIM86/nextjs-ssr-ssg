@@ -46,12 +46,10 @@ export default async function pageIdPage({
     <MainPage>
       <section>
         <div className={heroBlock}>
-          <SelectedHeroesProvider>
-            <div className={heroSelect}>
-              <HeroList heroes={searhData} searchStr={search} />
-              <DownloadHeroesCSV></DownloadHeroesCSV>
-            </div>
-          </SelectedHeroesProvider>
+          <div className={heroSelect}>
+            <HeroList heroes={searhData} searchStr={search} />
+            <DownloadHeroesCSV></DownloadHeroesCSV>
+          </div>
 
           {heroId && (
             <HeroData
