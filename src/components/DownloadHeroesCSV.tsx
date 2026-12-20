@@ -3,6 +3,7 @@
 import { useContext } from "react";
 import { SelectedHeroesContext } from "./SelectedHeroesProvider";
 import { useTranslations } from "next-intl";
+import { Btn } from "@/ui/Btn";
 
 // серверная кнопка - согласно таска 8.1 - будет отдвать
 // в СЕРВЕРНУЮ . функцию список id героев. (в отличие от
@@ -18,14 +19,14 @@ export const DownloadHeroesCSV = () => {
 
   return selectedIds.length ? (
     <>
-      <button
-        onClick={() => {
+      <Btn
+        btnText={t("load")}
+        onClickFunc={() => {
           console.log("IDS :", selectedIds);
         }}
-      >
-        {t("load")}
-      </button>
-      <button onClick={cleanHeroesFunc}>{t("clear")}</button>
+      />
+
+      <Btn btnText={t("clear")} onClickFunc={cleanHeroesFunc} />
     </>
   ) : null;
 };
