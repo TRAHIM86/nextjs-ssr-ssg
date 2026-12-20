@@ -4,6 +4,7 @@ import { useContext } from "react";
 import { SelectedHeroesContext } from "./SelectedHeroesProvider";
 import { useTranslations } from "next-intl";
 import { Btn } from "@/ui/Btn";
+import { downloadCsvAction } from "@/actions/downloadCsvHeroes";
 
 // серверная кнопка - согласно таска 8.1 - будет отдвать
 // в СЕРВЕРНУЮ . функцию список id героев. (в отличие от
@@ -20,7 +21,31 @@ export const DownloadHeroesCSV = () => {
   // функция для скачивания csv
 
   async function handleDownloadCsv() {
-    console.log("IDS :", selectedHeroes);
+    // получить данные скачиваемых героев как строку
+    const csvData = await downloadCsvAction(selectedHeroes);
+
+    // Превращаем строку в объект Blob (аналог файла в памяти браузера)
+    const blob = new Blob([csvData], { type: "text/csv;charset=utf-8;" });
+
+    // создать невидимую ссыль для скачивания
+    const linkLoad = document.createElement("a");
+
+    // временный URL, который указывает на наш Blob-объект, в памяти
+    // браузера. Cсылка существует только пока открыта текущая вкладка.
+    linkLoad.href = URL.createObjectURL(blob);
+
+    // атрибут download - при клике не открвает, а скачивает файл
+    // + создать имя скачиваемого файла
+    linkLoad.download = `${selectedHeroes.length}_items_heroes.csv`;
+
+    // программно кликаем сами
+    linkLoad.click();
+
+    // удалить ссылки со страницы
+    linkLoad.remove();
+
+    // чистим мусор в памяти
+    URL.revokeObjectURL(linkLoad.href);
   }
 
   return selectedHeroes.length ? (
