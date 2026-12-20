@@ -4,12 +4,12 @@
 
 "use client";
 
-import { SelectedHeroesContextType } from "@/types";
+import { Hero, SelectedHeroesContextType } from "@/types";
 import { createContext, ReactNode, useState } from "react";
 
 // контескт (список + сами функции для выбора героев скаччивания)
 export const SelectedHeroesContext = createContext<SelectedHeroesContextType>({
-  selectedIds: [],
+  selectedHeroes: [],
   toggleHeroFunc: () => {},
   cleanHeroesFunc: () => {},
 });
@@ -20,26 +20,26 @@ export const SelectedHeroesProvider = ({
   children: ReactNode;
 }) => {
   // список выбранных героев
-  const [selectedIdsHeroes, setSelectedIdsHeroes] = useState<string[]>([]);
+  const [selectedHeroes, setSelectedHeroes] = useState<Hero[]>([]);
 
   // если ли в стейте новый selectId. Добавить или удалить
-  function toggleSelectHero(selectId: string) {
-    setSelectedIdsHeroes((prev) =>
-      prev.includes(selectId)
-        ? prev.filter((id) => id !== selectId)
-        : [...prev, selectId],
+  function toggleSelectHero(selectHero: Hero) {
+    setSelectedHeroes((prev) =>
+      prev.some((h) => h.name === selectHero.name)
+        ? prev.filter((h) => h.name !== selectHero.name)
+        : [...prev, selectHero],
     );
   }
 
   // функция очискти списка выбранных id героев
   function cleanSelectedHeroes() {
-    setSelectedIdsHeroes([]);
+    setSelectedHeroes([]);
   }
 
   return (
     <SelectedHeroesContext.Provider
       value={{
-        selectedIds: selectedIdsHeroes,
+        selectedHeroes: selectedHeroes,
         toggleHeroFunc: toggleSelectHero,
         cleanHeroesFunc: cleanSelectedHeroes,
       }}

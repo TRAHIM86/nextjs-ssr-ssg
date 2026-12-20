@@ -13,18 +13,19 @@ import { Btn } from "@/ui/Btn";
 export const DownloadHeroesCSV = () => {
   // в данном компненте через контект вытягиваем ТОЛЬКО
   // список выбранных ids героев и функцию очистки
-  const { selectedIds, cleanHeroesFunc } = useContext(SelectedHeroesContext);
+  const { selectedHeroes, cleanHeroesFunc } = useContext(SelectedHeroesContext);
 
   const t = useTranslations("DownloadHeroes");
 
-  return selectedIds.length ? (
+  // функция для скачивания csv
+
+  async function handleDownloadCsv() {
+    console.log("IDS :", selectedHeroes);
+  }
+
+  return selectedHeroes.length ? (
     <>
-      <Btn
-        btnText={t("load")}
-        onClickFunc={() => {
-          console.log("IDS :", selectedIds);
-        }}
-      />
+      <Btn btnText={t("load")} onClickFunc={handleDownloadCsv} />
 
       <Btn btnText={t("clear")} onClickFunc={cleanHeroesFunc} />
     </>

@@ -27,7 +27,7 @@ export interface PeopleResponse {
 
 // контекст выбранных героев + функции выбора / очистки
 export interface SelectedHeroesContextType {
-  selectedIds: string[];
-  toggleHeroFunc: (id: string) => void;
+  selectedIds: Hero[];
+  toggleHeroFunc: (selectHero: Hero) => void;
   cleanHeroesFunc: () => void;
 }
