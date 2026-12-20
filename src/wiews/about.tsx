@@ -1,8 +1,15 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
 // серверный статичный
-export const About = async () => {
+export const About = async ({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) => {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   // получить группу из словаря
   const t = await getTranslations("AboutPage");
 

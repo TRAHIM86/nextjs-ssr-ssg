@@ -1,12 +1,14 @@
 import { About } from "@/wiews/about";
-import { setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
 export default async function PageAbout({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-  return <About />;
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <About params={params} />
+    </Suspense>
+  );
 }

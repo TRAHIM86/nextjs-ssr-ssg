@@ -1,6 +1,6 @@
 "use client";
 
-import { activePage, paginationBlock, unActivePage } from "@/styles/style";
+import { activePage, btn, paginationBlock, unActivePage } from "@/styles/style";
 import { useParams, useSearchParams } from "next/navigation";
 import { Link } from "../../i18n/navigation";
 
@@ -27,7 +27,7 @@ export const Pagination = ({ count }: { count: number }) => {
       {arrRange.map((numPage) => {
         return (
           <Link
-            className={numPage === currentPage ? activePage : unActivePage}
+            className={`${numPage === currentPage ? activePage : unActivePage}`}
             key={numPage}
             href={`/${numPage}/?${urlSearchParams.toString()}`}
           >

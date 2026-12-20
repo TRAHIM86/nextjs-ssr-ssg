@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 // useRouter - для перехода КЛИЕНСТКИЙ (router.replace)
 // usePathname - возрат тек пути БЕЗ языка (локали)
 import { useRouter, usePathname, Link } from "../../i18n/navigation";
+import { nav } from "@/styles/style";
 
 // возможные языки для перевода кнопки
 const LANGS = { en: "EN", ru: "RU" };
@@ -30,7 +31,7 @@ export const Nav = () => {
   }
 
   return (
-    <nav>
+    <nav className={nav}>
       <Link href="/1">{t("home")}</Link>
       <Link href="/about">{t("about")}</Link>
       <Btn

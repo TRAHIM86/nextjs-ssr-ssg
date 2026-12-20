@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import type { Metadata } from "next";
 import "../styles/index.css";
+import { app } from "@/styles/style";
 
 // зарезервированная переменная metadata. Next автоматически формирует
 // <head> с тегами внутри и применяет на каждой странице
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body className={app}>{children}</body>
     </html>
   );
 }

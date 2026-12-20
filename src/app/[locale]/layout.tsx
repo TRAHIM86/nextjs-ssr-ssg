@@ -45,12 +45,13 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <Header />
+      <div className="flex-1">
+        <Suspense fallback={null}>
+          <Search />
+        </Suspense>
 
-      <Suspense fallback={null}>
-        <Search />
-      </Suspense>
-
-      <SelectedHeroesProvider>{children}</SelectedHeroesProvider>
+        <SelectedHeroesProvider>{children}</SelectedHeroesProvider>
+      </div>
 
       <Footer />
     </NextIntlClientProvider>
