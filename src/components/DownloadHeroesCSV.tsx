@@ -2,6 +2,7 @@
 
 import { useContext } from "react";
 import { SelectedHeroesContext } from "./SelectedHeroesProvider";
+import { useTranslations } from "next-intl";
 
 // серверная кнопка - согласно таска 8.1 - будет отдвать
 // в СЕРВЕРНУЮ . функцию список id героев. (в отличие от
@@ -13,6 +14,8 @@ export const DownloadHeroesCSV = () => {
   // список выбранных ids героев и функцию очистки
   const { selectedIds, cleanHeroesFunc } = useContext(SelectedHeroesContext);
 
+  const t = useTranslations("DownloadHeroes");
+
   return selectedIds.length ? (
     <>
       <button
@@ -20,9 +23,9 @@ export const DownloadHeroesCSV = () => {
           console.log("IDS :", selectedIds);
         }}
       >
-        DOWNLOAD
+        {t("load")}
       </button>
-      <button onClick={cleanHeroesFunc}>CLEAN</button>
+      <button onClick={cleanHeroesFunc}>{t("clear")}</button>
     </>
   ) : null;
 };
