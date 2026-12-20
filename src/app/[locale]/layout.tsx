@@ -12,6 +12,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Search } from "@/components/Search";
 import { SelectedHeroesProvider } from "@/components/SelectedHeroesProvider";
+import { Suspense } from "react";
 
 // получить список языков. generateStateParams - зарезервированне
 // название - запускается автоматом. может лежать ТОЛЬКО в
@@ -44,7 +45,10 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
       <Header />
-      <Search />
+
+      <Suspense fallback={null}>
+        <Search />
+      </Suspense>
 
       <SelectedHeroesProvider>{children}</SelectedHeroesProvider>
 
