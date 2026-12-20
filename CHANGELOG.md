@@ -27,3 +27,7 @@ All global changes and dev stages fix there
 # 18-12-2026
 
 - Fixed HeroData (all function)
+
+# 20-12-2026
+
+- Added DownloadHeroesCSV (for loading files)
