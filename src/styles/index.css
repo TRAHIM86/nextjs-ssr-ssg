@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+.btn {
+  background: rgb(255, 208, 0) !important;
+  color: black !important;
+  border-color: #4a5568 !important;
+}
+
+.btn:hover {
+  background: rgb(77, 75, 75) !important;
+  color: rgb(255, 208, 0) !important;
+  border-color: rgb(255, 208, 0) !important;
+}
